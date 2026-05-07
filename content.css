@@ -1,0 +1,173 @@
+/* PR Review Badge — content.css */
+
+#pr-review-badge-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  border-bottom: 1px solid transparent;
+  position: relative;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+/* Loading */
+.prb-loading {
+  background: var(--color-canvas-subtle, #f6f8fa);
+  border-color: var(--color-border-default, #d0d7de);
+  color: var(--color-fg-muted, #57606a);
+}
+
+/* All clear */
+.prb-clear {
+  background: #dafbe1;
+  border-color: #aceebb;
+  color: #1a7f37;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prb-clear {
+    background: #051d10;
+    border-color: #1a4a2e;
+    color: #3fb950;
+  }
+}
+
+/* Pending reviews */
+.prb-pending {
+  background: #fff8c5;
+  border-color: #d4a72c;
+  color: #7d4e00;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prb-pending {
+    background: #2d1f00;
+    border-color: #7d4e00;
+    color: #e3b341;
+  }
+}
+
+/* Setup needed */
+.prb-setup {
+  background: #ddf4ff;
+  border-color: #54aeff;
+  color: #0969da;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prb-setup {
+    background: #041729;
+    border-color: #1158c7;
+    color: #58a6ff;
+  }
+}
+
+/* Error */
+.prb-error {
+  background: #ffebe9;
+  border-color: #ff8182;
+  color: #cf222e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prb-error {
+    background: #2d0000;
+    border-color: #6e1c1c;
+    color: #ff7b72;
+  }
+}
+
+/* Inner elements */
+.prb-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.prb-icon-check { color: #1a7f37; }
+.prb-icon-alert { color: #9a6700; }
+
+@media (prefers-color-scheme: dark) {
+  .prb-icon-check { color: #3fb950; }
+  .prb-icon-alert { color: #e3b341; }
+}
+
+.prb-text {
+  flex: 1;
+}
+
+.prb-text strong {
+  font-weight: 600;
+}
+
+.prb-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  background: rgba(0,0,0,0.08);
+  color: inherit;
+  border: 1px solid rgba(0,0,0,0.15);
+  transition: background 0.15s ease;
+}
+
+.prb-cta:hover {
+  background: rgba(0,0,0,0.14);
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prb-cta {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.15);
+  }
+  .prb-cta:hover {
+    background: rgba(255,255,255,0.14);
+  }
+}
+
+/* GitHub dark-mode class support (github.com data-color-mode) */
+[data-color-mode="dark"] .prb-clear,
+[data-color-mode="dark"] .prb-dark .prb-clear {
+  background: #051d10 !important;
+  border-color: #1a4a2e !important;
+  color: #3fb950 !important;
+}
+
+[data-color-mode="dark"] .prb-pending {
+  background: #2d1f00 !important;
+  border-color: #7d4e00 !important;
+  color: #e3b341 !important;
+}
+
+[data-color-mode="dark"] .prb-pending .prb-icon-alert {
+  color: #e3b341 !important;
+}
+
+[data-color-mode="dark"] .prb-setup {
+  background: #041729 !important;
+  border-color: #1158c7 !important;
+  color: #58a6ff !important;
+}
+
+[data-color-mode="dark"] .prb-error {
+  background: #2d0000 !important;
+  border-color: #6e1c1c !important;
+  color: #ff7b72 !important;
+}
+
+[data-color-mode="dark"] .prb-cta {
+  background: rgba(255,255,255,0.08) !important;
+  border-color: rgba(255,255,255,0.15) !important;
+}
